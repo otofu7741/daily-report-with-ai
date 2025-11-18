@@ -14,9 +14,8 @@ class AISummary(models.Model):
     start_date = models.DateField()
     end_date = models.DateField()
     user_id = models.IntegerField()
-    report_id = models.ForeignKey(Report, on_delete=models.CASCADE)
     is_read = models.BooleanField(default=False)
     type = models.IntegerField(choices=SummaryTypeChoices.choices)
 
     def __str__(self):
-        return f"AISummary {self.id} for Report {self.report_id_id}"
+        return f"AISummary {self.id} type {self.type} start {self.start_date} - end {self.end_date} for user {self.user_id}"
